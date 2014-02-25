@@ -1,6 +1,6 @@
 Name:           augeas
 Version:        1.1.0
-Release:        3%{?dist}
+Release:        12%{?dist}
 Summary:        A library for changing configuration files
 
 Group:          System Environment/Libraries
@@ -10,6 +10,54 @@ Source0:        http://download.augeas.net/%{name}-%{version}.tar.gz
 
 # RHBZ#1019485: Grub module setkey/lock support
 Patch1:         augeas-1.1.0-grub-setkey.patch
+
+# RHBZ#1031084: transform.c, save files with // in incl path
+Patch2:         augeas-1.1.0-incl-double-slash.patch
+
+# RHBZ#1043665: Sysconfig module empty comment support
+Patch3:         augeas-1.1.0-sysconfig-comments.patch
+
+# RHBZ#1043666: testPermsErrorReported, fix when running as root
+Patch4:         augeas-1.1.0-testPermsErrorReported-root.patch
+
+# RHBZ#1043815: Shellvars module multivariable exports
+Patch5:         augeas-1.1.0-shellvars-multi-export.patch
+
+# RHBZ#1036081: CVE-2013-6412, fix strict umask handling, f5b4fc0c
+Patch6:         augeas-1.1.0-cve-2013-6412-umask.patch
+
+# RHBZ#1058409: Yum module, yum-cron incl entry
+Patch7:         augeas-1.1.0-yum-cron.patch
+
+# RHBZ#1058411: Shellvars, firewalld.conf incl entry
+Patch8:         augeas-1.1.0-shellvars-firewalld.patch
+
+# RHBZ#1059426: Grub module foreground option
+Patch9:         augeas-1.1.0-grub-foreground.patch
+
+# RHBZ#1062614: Yum module, spaces around equals
+Patch10:        augeas-1.1.0-yum-equals-space.patch
+
+# RHBZ#1056541: Shellvars module, case and same-line ;;
+Patch11:        augeas-1.1.0-shellvars-case-semicolons.patch
+
+# RHBZ#1063961: IPRoute2 module, hex IDs and hyphens in protocols
+Patch12:        augeas-1.1.0-iproute2-dsfield-hex.patch
+
+# RHBZ#1063968: IPRoute2 module, slash in protocols
+Patch13:        augeas-1.1.0-iproute2-protos-slash.patch
+
+# RHBZ#1067039: Yum module, slash in protocols
+Patch14:        augeas-1.1.0-yum-exclude.patch
+
+# RHBZ#1064387: Dovecot module, mailbox and quote support
+Patch15:        augeas-1.1.0-dovecot-mailbox.patch
+
+# RHBZ#1064388: Keepalived module, virtual server fixes
+Patch16:        augeas-1.1.0-keepalived-virtual-servers.patch
+
+# RHBZ#1066419: Krb5 module, parse braces in values
+Patch17:        augeas-1.1.0-krb5-braces.patch
 
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
@@ -48,10 +96,40 @@ The libraries for %{name}.
 %prep
 %setup -q
 %patch1 -p1
+%patch2 -p1
+%patch3 -p1
+%patch4 -p1
+%patch5 -p1
+%patch6 -p1
+%patch7 -p1
+%patch8 -p1
+%patch9 -p1
+%patch10 -p1
+%patch11 -p1
+%patch12 -p1
+%patch13 -p1
+%patch14 -p1
+%patch15 -p1
+%patch16 -p1
+%patch17 -p1
 
 %build
 %configure --disable-static
 make %{?_smp_mflags}
+
+%check
+# Disable test-preserve.sh. This fails when run under mock due to differing
+# SELinux labelling.
+cat > tests/test-preserve.sh <<EOF
+#!/bin/sh
+true
+EOF
+
+make %{?_smp_mflags} check || {
+  echo '===== tests/test-suite.log ====='
+  cat tests/test-suite.log
+  exit 1
+}
 
 %install
 rm -rf $RPM_BUILD_ROOT
@@ -94,7 +172,44 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/pkgconfig/augeas.pc
 
 %changelog
-* Tue Oct 22 2013 Dominic Cleal <dcleal@redhat.com> - 
+* Tue Feb 25 2014 Dominic Cleal <dcleal@redhat.com> - 1.1.0-12
+- Add patch for Dovecot, mailbox and quote support (RHBZ#1064387)
+- Add patch for Keepalived, virtual server fixes (RHBZ#1064388)
+- Add patch for Krb5, parse braces in values (RHBZ#1066419)
+
+* Thu Feb 20 2014 Dominic Cleal <dcleal@redhat.com> - 1.1.0-11
+- Add patch for Yum, split exclude lines (RHBZ#1067039)
+
+* Tue Feb 18 2014 Dominic Cleal <dcleal@redhat.com> - 1.1.0-10
+- Add patch for IPRoute2, hex and hyphen protocols (RHBZ#1063961)
+- Add patch for IPRoute2, slashes in protocols (RHBZ#1063968)
+
+* Mon Feb 10 2014 Dominic Cleal <dcleal@redhat.com> - 1.1.0-9
+- Add patch for yum-cron.conf incl entry (RHBZ#1058409)
+- Add patch for firewalld.conf incl entry (RHBZ#1058411)
+- Add patch for Grub, foreground option (RHBZ#1059426)
+- Add patch for Yum, spaces around equals (RHBZ#1062614)
+- Add patch for Shellvars, case and same-line ;; (RHBZ#1056541)
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.1.0-8
+- Mass rebuild 2014-01-24
+
+* Tue Jan 14 2014 Dominic Cleal <dcleal@redhat.com> - 1.1.0-7
+- Fix CVE-2013-6412, incorrect permissions under strict umask (RHBZ#1036081)
+
+* Thu Jan 02 2014 Dominic Cleal <dcleal@redhat.com> - 1.1.0-6
+- Add patch for Sysconfig module, empty comment lines (RHBZ#1043665)
+- Add check section to run test suite
+- Add patch for testPermsErrorReported test, when root (RHBZ#1043666)
+- Add patch for Shellvars, multivariable exports (RHBZ#1043815)
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.1.0-5
+- Mass rebuild 2013-12-27
+
+* Tue Nov 19 2013 Dominic Cleal <dcleal@redhat.com> - 1.1.0-4
+- Add patch for saving files with // in incl path (RHBZ#1031084)
+
+* Tue Oct 22 2013 Dominic Cleal <dcleal@redhat.com> - 1.1.0-3
 - Add patch for Grub module, setkey/lock support (RHBZ#1019485)
 
 * Mon Aug 12 2013 Dominic Cleal <dcleal@redhat.com> - 1.1.0-2
