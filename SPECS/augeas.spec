@@ -1,6 +1,6 @@
 Name:           augeas
 Version:        1.1.0
-Release:        12%{?dist}
+Release:        12%{?dist}.1
 Summary:        A library for changing configuration files
 
 Group:          System Environment/Libraries
@@ -59,6 +59,9 @@ Patch16:        augeas-1.1.0-keepalived-virtual-servers.patch
 # RHBZ#1066419: Krb5 module, parse braces in values
 Patch17:        augeas-1.1.0-krb5-braces.patch
 
+# RHBZ#1181280: Kdump module, new options and EOL comments
+Patch18:        augeas-1.1.0-kdump-new-options.patch
+
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
 BuildRequires:  readline-devel libselinux-devel libxml2-devel
@@ -112,6 +115,7 @@ The libraries for %{name}.
 %patch15 -p1
 %patch16 -p1
 %patch17 -p1
+%patch18 -p1
 
 %build
 %configure --disable-static
@@ -172,6 +176,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/pkgconfig/augeas.pc
 
 %changelog
+* Tue Jan 13 2015 Dominic Cleal <dcleal@redhat.com> - 1.1.0-12.1
+- Kdump: parse new options, EOL comments (RHBZ#1181280)
+
 * Tue Feb 25 2014 Dominic Cleal <dcleal@redhat.com> - 1.1.0-12
 - Add patch for Dovecot, mailbox and quote support (RHBZ#1064387)
 - Add patch for Keepalived, virtual server fixes (RHBZ#1064388)
