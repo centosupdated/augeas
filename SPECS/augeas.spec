@@ -1,66 +1,55 @@
 Name:           augeas
 Version:        1.1.0
-Release:        12%{?dist}.1
+Release:        17%{?dist}
 Summary:        A library for changing configuration files
 
 Group:          System Environment/Libraries
 License:        LGPLv2+
 URL:            http://augeas.net/
 Source0:        http://download.augeas.net/%{name}-%{version}.tar.gz
-
-# RHBZ#1019485: Grub module setkey/lock support
-Patch1:         augeas-1.1.0-grub-setkey.patch
-
-# RHBZ#1031084: transform.c, save files with // in incl path
-Patch2:         augeas-1.1.0-incl-double-slash.patch
-
-# RHBZ#1043665: Sysconfig module empty comment support
-Patch3:         augeas-1.1.0-sysconfig-comments.patch
-
-# RHBZ#1043666: testPermsErrorReported, fix when running as root
-Patch4:         augeas-1.1.0-testPermsErrorReported-root.patch
-
-# RHBZ#1043815: Shellvars module multivariable exports
-Patch5:         augeas-1.1.0-shellvars-multi-export.patch
-
-# RHBZ#1036081: CVE-2013-6412, fix strict umask handling, f5b4fc0c
-Patch6:         augeas-1.1.0-cve-2013-6412-umask.patch
-
-# RHBZ#1058409: Yum module, yum-cron incl entry
-Patch7:         augeas-1.1.0-yum-cron.patch
-
-# RHBZ#1058411: Shellvars, firewalld.conf incl entry
-Patch8:         augeas-1.1.0-shellvars-firewalld.patch
-
-# RHBZ#1059426: Grub module foreground option
-Patch9:         augeas-1.1.0-grub-foreground.patch
-
-# RHBZ#1062614: Yum module, spaces around equals
-Patch10:        augeas-1.1.0-yum-equals-space.patch
-
-# RHBZ#1056541: Shellvars module, case and same-line ;;
-Patch11:        augeas-1.1.0-shellvars-case-semicolons.patch
-
-# RHBZ#1063961: IPRoute2 module, hex IDs and hyphens in protocols
-Patch12:        augeas-1.1.0-iproute2-dsfield-hex.patch
-
-# RHBZ#1063968: IPRoute2 module, slash in protocols
-Patch13:        augeas-1.1.0-iproute2-protos-slash.patch
-
-# RHBZ#1067039: Yum module, slash in protocols
-Patch14:        augeas-1.1.0-yum-exclude.patch
-
-# RHBZ#1064387: Dovecot module, mailbox and quote support
-Patch15:        augeas-1.1.0-dovecot-mailbox.patch
-
-# RHBZ#1064388: Keepalived module, virtual server fixes
-Patch16:        augeas-1.1.0-keepalived-virtual-servers.patch
-
-# RHBZ#1066419: Krb5 module, parse braces in values
-Patch17:        augeas-1.1.0-krb5-braces.patch
-
-# RHBZ#1181280: Kdump module, new options and EOL comments
-Patch18:        augeas-1.1.0-kdump-new-options.patch
+Patch1:         0001-Grub-support-the-setkey-directive.patch
+Patch2:         0002-src-transform.c-filter_matches-wrap-fnmatch-to-ensur.patch
+Patch3:         0003-Sysconfig-permit-empty-comments-after-comment-lines.patch
+Patch4:         0004-tests-test-load.c-testPermsErrorReported-skip-permis.patch
+Patch5:         0005-Shellvars-Sysconfig-map-bare-export-and-unset-lines-.patch
+Patch6:         0006-Fix-umask-handling-when-creating-new-files.patch
+Patch7:         0007-Yum-add-yum-cron-.conf-files.patch
+Patch8:         0008-Shellvars-read-etc-firewalld-firewalld.conf.patch
+Patch9:         0009-Grub-handle-foreground-option.patch
+Patch10:        0010-Yum-permit-spaces-after-equals-sign-in-list-options.patch
+Patch11:        0011-Shellvars-handle-case-statements-with-same-line-toke.patch
+Patch12:        0012-IPRoute2-handle-hex-IDs-and-hyphens-in-names-as-pres.patch
+Patch13:        0013-IPRoute2-handle-in-protocol-names-swap-ID-and-name-f.patch
+Patch14:        0014-Yum.lns-simplify-code-for-combinatory-logic-of-list_.patch
+Patch15:        0015-dovecot-enchancement-and-bug-fixes.patch
+Patch16:        0016-Keepalived-add-more-virtual-real-server-settings-and.patch
+Patch17:        0017-Krb5-permit-braces-in-values-when-not-in-sub-section.patch
+Patch18:        0018-Exports-permit-colons-for-IPv6-client-addresses.patch
+Patch19:        0019-Added-chrony-lense.patch
+Patch20:        0020-Fixes-27-Automounter-lens-does-not-handle-hostnames-.patch
+Patch21:        0021-Systemd-parse-etc-sysconfig-.systemd-as-used-in-389-.patch
+Patch22:        0022-src-augeas.c-unlink_removed_files-ensure-aug_save-re.patch
+Patch23:        0023-src-augtool.c-add-command-aliases-to-autocomplete.patch
+Patch24:        0024-man-augtool.pod-update-man-page-with-new-commands.patch
+Patch25:        0025-src-augrun.c-remove-unused-filename-argument-from-du.patch
+Patch26:        0026-Systemd-allow-quoted-Environment-key-value-pairs.patch
+Patch27:        0027-Rmt-new-lens-to-parse-etc-default-rmt.patch
+Patch28:        0028-Shellvars-support-.-arithmetic-expansion-in-variable.patch
+Patch29:        0029-Allow-continued-lines-inside-quoted-value-GH-issue-1.patch
+Patch30:        0030-Fix-NagiosCfg-lense-so-etc-nagios-nrpe.cfg-is-parsed.patch
+Patch31:        0031-Ldso-handle-hwcap-lines.patch
+Patch32:        0032-Add-other-valid-controllers-to-cgconfig-lens.patch
+Patch33:        0033-Services-permit-colons-in-service-name.patch
+Patch34:        0034-Fix-Trac-364.-Syslog-lense-accept-UDP-and-TCP-protoc.patch
+Patch35:        0035-Syslog-permit-IPv6-loghost-addresses.patch
+Patch36:        0036-Rsyslog-parse-property-filters-and-file-actions-with.patch
+Patch37:        0037-Kdump-parse-new-options-permit-EOL-comments-refactor.patch
+Patch38:        0038-Systemd-parse-semicolons-inside-entry-values-not-as-.patch
+Patch39:        0039-Systemd-parse-environment-variables-where-only-value.patch
+Patch40:        0040-Shellvars-exclude-etc-sysconfig-ip-tables.save-files.patch
+Patch41:        0041-Add-a-lens-for-etc-shadow-file-format.patch
+Patch42:        0042-LVM-support-negative-numbers.patch
+Patch43:        0043-Device_map-Parse-all-device.map-files-under-boot.patch
 
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
@@ -116,6 +105,31 @@ The libraries for %{name}.
 %patch16 -p1
 %patch17 -p1
 %patch18 -p1
+%patch19 -p1
+%patch20 -p1
+%patch21 -p1
+%patch22 -p1
+%patch23 -p1
+%patch24 -p1
+%patch25 -p1
+%patch26 -p1
+%patch27 -p1
+%patch28 -p1
+%patch29 -p1
+%patch30 -p1
+%patch31 -p1
+%patch32 -p1
+%patch33 -p1
+%patch34 -p1
+%patch35 -p1
+%patch36 -p1
+%patch37 -p1
+%patch38 -p1
+%patch39 -p1
+%patch40 -p1
+%patch41 -p1
+%patch42 -p1
+%patch43 -p1
 
 %build
 %configure --disable-static
@@ -176,8 +190,42 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/pkgconfig/augeas.pc
 
 %changelog
-* Tue Jan 13 2015 Dominic Cleal <dcleal@redhat.com> - 1.1.0-12.1
-- Kdump: parse new options, EOL comments (RHBZ#1181280)
+* Thu Nov 27 2014 Dominic Cleal <dcleal@redhat.com> - 1.1.0-17
+- Device_map: parse all device.map files under /boot (RHBZ#1166582)
+
+* Tue Sep 23 2014 Dominic Cleal <dcleal@redhat.com> - 1.1.0-16
+- Iptables: parse /etc/sysconfig/iptables.save (RHBZ#1144651)
+- Lvm: parse /etc/lvm/lvm.conf (RHBZ#1145495)
+- Shadow: add lens (RHBZ#1145249)
+
+* Thu Sep 18 2014 Dominic Cleal <dcleal@redhat.com> - 1.1.0-15
+- Remove man/augtool.1 patches, always create .1 during build (RHBZ#1143954)
+
+* Thu Sep 18 2014 Dominic Cleal <dcleal@redhat.com> - 1.1.0-14
+- Kdump: parse new options, EOL comments (RHBZ#1139298)
+- Rsyslog: parse property filters and templates (RHBZ#1138402)
+- Systemd: parse semicolons inside entry values (RHBZ#1139498)
+- Systemd: parse environment variables where value is quoted (RHBZ#1138508)
+
+* Thu Sep 04 2014 Dominic Cleal <dcleal@redhat.com> - 1.1.0-13
+- aug_save: return error when unlink fails (RHBZ#1091143)
+- augtool: add aliases to autocomplete (RHBZ#1100076)
+- augtool: remove unused dump-xml arg (RHBZ#1100106)
+- Automounter: parse hostnames with hyphens (RHBZ#1075162)
+- Cgconfig: parse other valid controllers (RHBZ#1112543)
+- Chrony: add lens (RHBZ#1071947)
+- docs: update man page with new commands (RHBZ#1100077)
+- Exports: permit colons for IPv6 client addresses (RHBZ#1067030)
+- Httpd: parse continued, quoted lines (RHBZ#1100551)
+- Ldso: parse hwcap lines (RHBZ#1102629)
+- NagiosCfg: parse nrpe.cfg with Nrpe (RHBZ#1102623)
+- Rmt: add lens (RHBZ#1100549)
+- Services: permit colons in service name (RHBZ#1121527)
+- Shellvars: support arithmetic expansion (RHBZ#1100550)
+- Syslog: parse TCP loghosts (RHBZ#1129386)
+- Syslog: parse IPv6 loghost addresses (RHBZ#1129388)
+- Systemd: parse /etc/sysconfig/*.systemd (RHBZ#1083022)
+- Systemd: parse quoted environment vars (RHBZ#1100547)
 
 * Tue Feb 25 2014 Dominic Cleal <dcleal@redhat.com> - 1.1.0-12
 - Add patch for Dovecot, mailbox and quote support (RHBZ#1064387)
