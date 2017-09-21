@@ -1,4 +1,4 @@
-From 0a636285f8aad3099c65e16d649c248262a54ef8 Mon Sep 17 00:00:00 2001
+From 2765da41b09cdfcf2f28653a484462ee7109116a Mon Sep 17 00:00:00 2001
 From: Dominic Cleal <dcleal@redhat.com>
 Date: Fri, 12 Jun 2015 09:32:56 +0100
 Subject: [PATCH] Revert "Use Quote module in dovecot"
@@ -16,7 +16,7 @@ Conflicts:
  2 files changed, 6 insertions(+), 24 deletions(-)
 
 diff --git a/lenses/dovecot.aug b/lenses/dovecot.aug
-index f7afc8f..c6376e4 100644
+index f7afc8f9..c6376e4b 100644
 --- a/lenses/dovecot.aug
 +++ b/lenses/dovecot.aug
 @@ -56,6 +56,9 @@ let value = any . (Rx.space . any)*
@@ -69,7 +69,7 @@ index f7afc8f..c6376e4 100644
  
  (******************************************************************
 diff --git a/lenses/tests/test_dovecot.aug b/lenses/tests/test_dovecot.aug
-index 33ea16f..8e8c083 100644
+index 33ea16f1..8e8c083b 100644
 --- a/lenses/tests/test_dovecot.aug
 +++ b/lenses/tests/test_dovecot.aug
 @@ -536,7 +536,7 @@ test Dovecot.lns get mail_conf =
@@ -81,3 +81,6 @@ index 33ea16f..8e8c083 100644
        { "special_use" = "\Sent" }
      }
    }
+-- 
+2.13.5
+

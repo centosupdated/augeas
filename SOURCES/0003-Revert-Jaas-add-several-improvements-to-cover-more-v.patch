@@ -1,4 +1,4 @@
-From 62bb0dacd9ed721e5fdb2342a30b50f35f7ba3b3 Mon Sep 17 00:00:00 2001
+From cd586dfa4ade4ea574aae0fa6ac034c07c77b25a Mon Sep 17 00:00:00 2001
 From: Dominic Cleal <dcleal@redhat.com>
 Date: Fri, 12 Jun 2015 09:47:48 +0100
 Subject: [PATCH] Revert "Jaas: add several improvements to cover more valid
@@ -18,7 +18,7 @@ Conflicts:
  2 files changed, 22 insertions(+), 28 deletions(-)
 
 diff --git a/lenses/jaas.aug b/lenses/jaas.aug
-index 4f06bad..a13682e 100644
+index 4f06bad9..a13682e3 100644
 --- a/lenses/jaas.aug
 +++ b/lenses/jaas.aug
 @@ -1,36 +1,31 @@
@@ -71,7 +71,7 @@ index 4f06bad..a13682e 100644
  let filter = incl "/opt/shibboleth-idp/conf/login.config"
  let xfm = transform lns filter
 diff --git a/lenses/tests/test_jaas.aug b/lenses/tests/test_jaas.aug
-index 5f2bfb1..d5ede69 100644
+index 5f2bfb13..d5ede698 100644
 --- a/lenses/tests/test_jaas.aug
 +++ b/lenses/tests/test_jaas.aug
 @@ -54,7 +54,6 @@ ShibUserPassAuth {
@@ -138,3 +138,6 @@ index 5f2bfb1..d5ede69 100644
      }
 -    {  }
    }
+-- 
+2.13.5
+

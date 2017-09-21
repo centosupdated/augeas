@@ -1,4 +1,4 @@
-From 8bf9bc98456ffa456127e87721461d0aeedd090d Mon Sep 17 00:00:00 2001
+From 898ea6cd04163b38aa59b0c3d9df23cf1837d425 Mon Sep 17 00:00:00 2001
 From: Dominic Cleal <dcleal@redhat.com>
 Date: Fri, 12 Jun 2015 10:46:57 +0100
 Subject: [PATCH] UpdateDB: autoload /etc/updatedb.conf with Simplevars
@@ -12,7 +12,7 @@ the newer, different, UpdateDB lens.
  2 files changed, 1 insertion(+), 8 deletions(-)
 
 diff --git a/lenses/simplevars.aug b/lenses/simplevars.aug
-index ad9795f..ff0602c 100644
+index ad9795f0..ff0602cc 100644
 --- a/lenses/simplevars.aug
 +++ b/lenses/simplevars.aug
 @@ -41,6 +41,7 @@ let lns = (Util.empty | Util.comment | entry)*
@@ -24,7 +24,7 @@ index ad9795f..ff0602c 100644
             . incl "/etc/zabbix/*.conf"
             . incl "/etc/audit/auditd.conf"
 diff --git a/lenses/updatedb.aug b/lenses/updatedb.aug
-index 40cd26f..c7309b1 100644
+index 40cd26fb..c7309b16 100644
 --- a/lenses/updatedb.aug
 +++ b/lenses/updatedb.aug
 @@ -22,8 +22,6 @@ About: Examples
@@ -46,3 +46,6 @@ index 40cd26f..c7309b1 100644
 -let filter = incl "/etc/updatedb.conf"
 -
 -let xfm = transform lns filter
+-- 
+2.13.5
+

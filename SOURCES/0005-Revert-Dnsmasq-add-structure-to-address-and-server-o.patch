@@ -1,4 +1,4 @@
-From 0bd17cf52195d54e28eb0e2d47e219615c62ebb9 Mon Sep 17 00:00:00 2001
+From 94b0373abfcb4a6474ee9bb7866fe28f9bbe876d Mon Sep 17 00:00:00 2001
 From: Dominic Cleal <dcleal@redhat.com>
 Date: Fri, 12 Jun 2015 10:48:58 +0100
 Subject: [PATCH] Revert "Dnsmasq: add structure to 'address' and 'server'
@@ -16,7 +16,7 @@ Conflicts:
  2 files changed, 9 insertions(+), 72 deletions(-)
 
 diff --git a/lenses/dnsmasq.aug b/lenses/dnsmasq.aug
-index f7ef907..e19aab8 100644
+index f7ef9070..e19aab83 100644
 --- a/lenses/dnsmasq.aug
 +++ b/lenses/dnsmasq.aug
 @@ -17,42 +17,26 @@ module Dnsmasq =
@@ -72,7 +72,7 @@ index f7ef907..e19aab8 100644
  let filter            = incl "/etc/dnsmasq.conf"
                        . incl "/etc/dnsmasq.d/*"
 diff --git a/lenses/tests/test_dnsmasq.aug b/lenses/tests/test_dnsmasq.aug
-index c6a63d9..0abfa6b 100644
+index c6a63d96..0abfa6bd 100644
 --- a/lenses/tests/test_dnsmasq.aug
 +++ b/lenses/tests/test_dnsmasq.aug
 @@ -6,16 +6,6 @@ let conf = "# Configuration file for dnsmasq.
@@ -133,3 +133,6 @@ index c6a63d9..0abfa6b 100644
 -    { "domain" = "qux.com" }
 -    { "domain" = "qux.net" }
 -  }
+-- 
+2.13.5
+

@@ -1,4 +1,4 @@
-From 0fb77ec16c1e19dbcc21eedd5b26860d12463329 Mon Sep 17 00:00:00 2001
+From 706266780350ba61d36ec387dc18e9f4764ed872 Mon Sep 17 00:00:00 2001
 From: Yanis Guenane <yguenane@gmail.com>
 Date: Sun, 8 Sep 2013 09:30:17 -0400
 Subject: [PATCH] Syslog: restored Augeas 1.1.0 tree compatibility for UDP
@@ -13,7 +13,7 @@ used for TCP hosts.
  3 files changed, 10 insertions(+), 8 deletions(-)
 
 diff --git a/lenses/syslog.aug b/lenses/syslog.aug
-index f8b99c4..17c0f90 100644
+index f8b99c40..17c0f903 100644
 --- a/lenses/syslog.aug
 +++ b/lenses/syslog.aug
 @@ -66,6 +66,10 @@ module Syslog =
@@ -50,7 +50,7 @@ index f8b99c4..17c0f90 100644
  
  	(* View: users
 diff --git a/lenses/tests/test_rsyslog.aug b/lenses/tests/test_rsyslog.aug
-index e696139..46b24c3 100644
+index e696139c..46b24c3c 100644
 --- a/lenses/tests/test_rsyslog.aug
 +++ b/lenses/tests/test_rsyslog.aug
 @@ -86,7 +86,6 @@ test Rsyslog.lns get conf =
@@ -62,7 +62,7 @@ index e696139..46b24c3 100644
      }
    }
 diff --git a/lenses/tests/test_syslog.aug b/lenses/tests/test_syslog.aug
-index 2ad1c16..329d121 100644
+index 2ad1c165..329d121e 100644
 --- a/lenses/tests/test_syslog.aug
 +++ b/lenses/tests/test_syslog.aug
 @@ -91,11 +91,11 @@ daemon.info                                     /var/log/cvsupd.log
@@ -96,3 +96,6 @@ index 2ad1c16..329d121 100644
  	  set "/entry/action/hostname" "far.far.away"
  	  = "*.* @far.far.away\n"
  
+-- 
+2.13.5
+

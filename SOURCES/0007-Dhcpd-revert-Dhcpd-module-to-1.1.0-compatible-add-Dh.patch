@@ -1,4 +1,4 @@
-From 8cd5f1fc7917039f946098fd2c576f95df00a68f Mon Sep 17 00:00:00 2001
+From c93dc5ca4c87f38772c98e3134ddc6662a98bc02 Mon Sep 17 00:00:00 2001
 From: Dominic Cleal <dcleal@redhat.com>
 Date: Fri, 12 Jun 2015 11:09:09 +0100
 Subject: [PATCH] Dhcpd: revert Dhcpd module to 1.1.0-compatible, add Dhcpd_140
@@ -18,7 +18,7 @@ it instead of Dhcpd.
  create mode 100644 lenses/tests/test_dhcpd_140.aug
 
 diff --git a/lenses/dhcpd.aug b/lenses/dhcpd.aug
-index f84a409..21a5ce6 100644
+index f84a409c..21a5ce60 100644
 --- a/lenses/dhcpd.aug
 +++ b/lenses/dhcpd.aug
 @@ -65,12 +65,12 @@ let eos               = comment?
@@ -327,7 +327,7 @@ index f84a409..21a5ce6 100644
  let lns = (lns_staging)*
 diff --git a/lenses/dhcpd_140.aug b/lenses/dhcpd_140.aug
 new file mode 100644
-index 0000000..c907299
+index 00000000..c9072990
 --- /dev/null
 +++ b/lenses/dhcpd_140.aug
 @@ -0,0 +1,512 @@
@@ -844,7 +844,7 @@ index 0000000..c907299
 +let rec lns_staging = stmt_entry|all_block lns_staging
 +let lns = (lns_staging)*
 diff --git a/lenses/tests/test_dhcpd.aug b/lenses/tests/test_dhcpd.aug
-index 0af337c..9663029 100644
+index 0af337c2..96630296 100644
 --- a/lenses/tests/test_dhcpd.aug
 +++ b/lenses/tests/test_dhcpd.aug
 @@ -28,9 +28,6 @@ max-lease-time 7200;
@@ -1123,7 +1123,7 @@ index 0af337c..9663029 100644
 -  { "class" = "testing class with spaces and quotes and ()" }
 diff --git a/lenses/tests/test_dhcpd_140.aug b/lenses/tests/test_dhcpd_140.aug
 new file mode 100644
-index 0000000..9d6fdc8
+index 00000000..9d6fdc88
 --- /dev/null
 +++ b/lenses/tests/test_dhcpd_140.aug
 @@ -0,0 +1,606 @@
@@ -1734,7 +1734,7 @@ index 0000000..9d6fdc8
 +test Dhcpd_140.lns get "class \"testing class with spaces and quotes and ()\" {}" =
 +  { "class" = "testing class with spaces and quotes and ()" }
 diff --git a/tests/Makefile.am b/tests/Makefile.am
-index 387ac7d..315cac9 100644
+index 387ac7d2..315cac9c 100644
 --- a/tests/Makefile.am
 +++ b/tests/Makefile.am
 @@ -58,6 +58,7 @@ lens_tests =			\
@@ -1745,3 +1745,6 @@ index 387ac7d..315cac9 100644
    lens-dns_zone.sh		\
    lens-dnsmasq.sh		\
    lens-dovecot.sh		\
+-- 
+2.13.5
+

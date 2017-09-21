@@ -1,6 +1,6 @@
 Name:           augeas
 Version:        1.4.0
-Release:        2%{?dist}
+Release:        2%{?dist}.1
 Summary:        A library for changing configuration files
 
 Group:          System Environment/Libraries
@@ -16,6 +16,7 @@ Patch6:         0006-Sshd-revert-Sshd-module-to-1.1.0-compatible-add-Sshd.patch
 Patch7:         0007-Dhcpd-revert-Dhcpd-module-to-1.1.0-compatible-add-Dh.patch
 Patch8:         0008-Slapd-revert-Slapd-module-to-1.1.0-compatible-add-Sl.patch
 Patch9:         0009-Rhsm-new-lens-to-parse-subscription-manager-s-rhsm.c.patch
+Patch10:        0010-src-pathx.c-parse_name-correctly-handle-trailing-whi.patch
 
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
@@ -66,6 +67,7 @@ The libraries for %{name}.
 %patch7 -p1
 %patch8 -p1
 %patch9 -p1
+%patch10 -p1
 
 # Patches affect Makefile.am and configure.ac, so rerun autotools.
 autoreconf
@@ -127,6 +129,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/pkgconfig/augeas.pc
 
 %changelog
+* Mon Sep 04 2017 Pino Toscano <ptoscanoredhat.com> - 1.4.0-2.el7_4.1
+- Fix CVE-2017-7555, improper handling of escaped strings (RHBZ#1481545)
+
 * Thu Jul 30 2015 Dominic Cleal <dcleal@redhat.com> - 1.4.0-2
 - Rhsm: add to parse subscription-manager config (RHBZ#1141121)
 
