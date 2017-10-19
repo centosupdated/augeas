@@ -1,6 +1,6 @@
 Name:           augeas
 Version:        1.4.0
-Release:        2%{?dist}.1
+Release:        2%{?dist}.2
 Summary:        A library for changing configuration files
 
 Group:          System Environment/Libraries
@@ -17,6 +17,7 @@ Patch7:         0007-Dhcpd-revert-Dhcpd-module-to-1.1.0-compatible-add-Dh.patch
 Patch8:         0008-Slapd-revert-Slapd-module-to-1.1.0-compatible-add-Sl.patch
 Patch9:         0009-Rhsm-new-lens-to-parse-subscription-manager-s-rhsm.c.patch
 Patch10:        0010-src-pathx.c-parse_name-correctly-handle-trailing-whi.patch
+Patch11:        0011-Fix-sudoers-lens-recognize-match_group_by_gid.patch
 
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
@@ -68,6 +69,7 @@ The libraries for %{name}.
 %patch8 -p1
 %patch9 -p1
 %patch10 -p1
+%patch11 -p1
 
 # Patches affect Makefile.am and configure.ac, so rerun autotools.
 autoreconf
@@ -129,6 +131,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/pkgconfig/augeas.pc
 
 %changelog
+* Thu Sep 21 2017 Pino Toscano <ptoscanoredhat.com> - 1.4.0-2.el7_4.2
+- Sudoers: recognize "match_group_by_gid" (RHBZ#1493005)
+
 * Mon Sep 04 2017 Pino Toscano <ptoscanoredhat.com> - 1.4.0-2.el7_4.1
 - Fix CVE-2017-7555, improper handling of escaped strings (RHBZ#1481545)
 
