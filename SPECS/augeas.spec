@@ -1,6 +1,6 @@
 Name:           augeas
 Version:        1.4.0
-Release:        2%{?dist}.2
+Release:        5%{?dist}
 Summary:        A library for changing configuration files
 
 Group:          System Environment/Libraries
@@ -16,8 +16,13 @@ Patch6:         0006-Sshd-revert-Sshd-module-to-1.1.0-compatible-add-Sshd.patch
 Patch7:         0007-Dhcpd-revert-Dhcpd-module-to-1.1.0-compatible-add-Dh.patch
 Patch8:         0008-Slapd-revert-Slapd-module-to-1.1.0-compatible-add-Sl.patch
 Patch9:         0009-Rhsm-new-lens-to-parse-subscription-manager-s-rhsm.c.patch
-Patch10:        0010-src-pathx.c-parse_name-correctly-handle-trailing-whi.patch
-Patch11:        0011-Fix-sudoers-lens-recognize-match_group_by_gid.patch
+Patch10:        0010-Fix-sudoers-lens-recognize-match_group_by_gid.patch
+Patch11:        0011-src-pathx.c-parse_name-correctly-handle-trailing-whi.patch
+Patch12:        0012-tests-test-save.c-testSaveNoPermission-skip-when-roo.patch
+Patch13:        0013-Chrony-allow-signed-numbers.patch
+Patch14:        0014-Fix-430-support-Krb5-include-dir.patch
+Patch15:        0015-Cgconfig-allow-fperm-dperm-in-admin-task.patch
+Patch16:        0016-Grub-handle-top-level-boot-directive-494.patch
 
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
@@ -70,6 +75,11 @@ The libraries for %{name}.
 %patch9 -p1
 %patch10 -p1
 %patch11 -p1
+%patch12 -p1
+%patch13 -p1
+%patch14 -p1
+%patch15 -p1
+%patch16 -p1
 
 # Patches affect Makefile.am and configure.ac, so rerun autotools.
 autoreconf
@@ -131,11 +141,18 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/pkgconfig/augeas.pc
 
 %changelog
-* Thu Sep 21 2017 Pino Toscano <ptoscanoredhat.com> - 1.4.0-2.el7_4.2
-- Sudoers: recognize "match_group_by_gid" (RHBZ#1493005)
+* Wed Oct 04 2017 Pino Toscano <ptoscanoredhat.com> - 1.4.0-5
+- Cgconfig: allow fperm & dperm in admin & task (RHBZ#1325741)
+- Grub: handle top-level "boot" directive (RHBZ#1484261)
 
-* Mon Sep 04 2017 Pino Toscano <ptoscanoredhat.com> - 1.4.0-2.el7_4.1
-- Fix CVE-2017-7555, improper handling of escaped strings (RHBZ#1481545)
+* Mon Sep 04 2017 Pino Toscano <ptoscanoredhat.com> - 1.4.0-4
+- Fix CVE-2017-7555, improper handling of escaped strings (RHBZ#1481546)
+- Skip testSaveNoPermission when running as root (RHBZ#1269817)
+- Chrony: allow signed numbers (RHBZ#1302017)
+- Krb5: support includedir (RHBZ#1406111)
+
+* Tue Aug 29 2017 Luigi Toscano <ltoscano@redhat.com> - 1.4.0-3
+  Fix sudoers lens: recognize "match_group_by_gid" (RHBZ#1483888)
 
 * Thu Jul 30 2015 Dominic Cleal <dcleal@redhat.com> - 1.4.0-2
 - Rhsm: add to parse subscription-manager config (RHBZ#1141121)

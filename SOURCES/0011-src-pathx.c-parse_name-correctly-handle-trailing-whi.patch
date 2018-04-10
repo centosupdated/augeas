@@ -1,4 +1,4 @@
-From 419ab04ebea64ab23aa5e97a62e3499438d4e680 Mon Sep 17 00:00:00 2001
+From d157f330acfe94a1f61bf766b485beb0e0dd7177 Mon Sep 17 00:00:00 2001
 From: David Lutterkort <lutter@watzmann.net>
 Date: Fri, 4 Aug 2017 17:13:52 -0700
 Subject: [PATCH] * src/pathx.c (parse_name): correctly handle trailing
@@ -158,5 +158,5 @@ index 335e7bf8..dbba29e0 100644
      aug_close(aug);
  
 -- 
-2.13.5
+2.13.6
 

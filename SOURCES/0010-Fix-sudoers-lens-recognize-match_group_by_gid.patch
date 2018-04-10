@@ -1,4 +1,4 @@
-From 15409d95e059b898a30a41107fa4c81ef35799f8 Mon Sep 17 00:00:00 2001
+From 9a65d8e4a428f05e392658fac498ea99d3b3405f Mon Sep 17 00:00:00 2001
 From: Luigi Toscano <ltoscano@redhat.com>
 Date: Thu, 24 Aug 2017 16:21:49 +0200
 Subject: [PATCH] Fix sudoers lens: recognize "match_group_by_gid"
@@ -25,5 +25,5 @@ index 7567772d..0437daae 100644
  let parameter_flag       = [ del_negate . negate_node?
                                 . key parameter_flag_kw ]
 -- 
-2.13.5
+2.13.6
 
