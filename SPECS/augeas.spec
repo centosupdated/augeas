@@ -1,28 +1,12 @@
 Name:           augeas
-Version:        1.10.1
-Release:        8%{?dist}
+Version:        1.12.0
+Release:        2%{?dist}
 Summary:        A library for changing configuration files
 
 Group:          System Environment/Libraries
 License:        LGPLv2+
 URL:            http://augeas.net/
 Source0:        http://download.augeas.net/%{name}-%{version}.tar.gz
-Patch1:         0001-Fix-several-memory-leak-in-augmatch.patch
-Patch2:         0002-Use-a-safer-calling-convention-for-native-functions.patch
-Patch3:         0003-src-augeas.c-aug_source-actually-return-the-source-f.patch
-Patch4:         0004-tests-test-api.c-add-a-check-for-aug_source.patch
-Patch5:         0005-src-augtool.c-fix-access-to-invalid-memory.patch
-Patch6:         0006-src-fa.c-fa_dot_debug-check-result-of-fopen.patch
-Patch7:         0007-src-jmt.c-add_lens-fix-memory-leak-w-debugging.patch
-Patch8:         0008-src-pathx.c-parse_location_path-fix-memleak-on-error.patch
-Patch9:         0009-src-syntax.c-interpreter_init-fix-memleak-on-load_mo.patch
-Patch10:        0010-src-transform.c-transform_save-fix-leaks-on-fchmod-f.patch
-Patch11:        0011-src-augparse.c-main-call-aug_close-even-on-failure.patch
-Patch12:        0012-Grub-tolerate-some-invalid-entries.patch
-Patch13:        0013-Fix-sudoers-lens-always_query_group_plugin-588.patch
-Patch14:        0014-Rsyslog-support-include-directive.patch
-Patch15:        0015-New-lens-Semanage-594.patch
-Patch16:        0016-New-lens-Anaconda-597.patch
 
 BuildRequires:  readline-devel libselinux-devel libxml2-devel
 BuildRequires:  autoconf, automake
@@ -63,46 +47,17 @@ configuration files into a tree structure, which it exposes through its
 public API. Changes made through the API are written back to the initially
 read files.
 
-%package        static
-Summary:        Static libraries for %{name}
-Group:          Development/Libraries
-Requires:       %{name}-devel = %{version}-%{release}
-
-%description    static
-The %{name}-static package contains static libraries needed to produce
-static builds using %{name}.
-
 
 
 %prep
 %setup -q
-%patch1 -p1
-%patch2 -p1
-%patch3 -p1
-%patch4 -p1
-%patch5 -p1
-%patch6 -p1
-%patch7 -p1
-%patch8 -p1
-%patch9 -p1
-%patch10 -p1
-%patch11 -p1
-%patch12 -p1
-%patch13 -p1
-%patch14 -p1
-%patch15 -p1
-%patch16 -p1
-
-# Patches affect Makefile.am and configure.ac, so rerun autotools.
-autoreconf
-autoconf
 
 %build
 %configure \
 %ifarch riscv64
     --disable-gnulib-tests \
 %endif
-    --enable-static
+    --disable-static
 make V=1 %{?_smp_mflags}
 
 %check
@@ -124,9 +79,6 @@ find $RPM_BUILD_ROOT -name '*.la' -exec rm -f {} ';'
 # The tests/ subdirectory contains lenses used only for testing, and
 # so it shouldn't be packaged.
 rm -r $RPM_BUILD_ROOT%{_datadir}/augeas/lenses/dist/tests
-
-# In 1.9.0, the example /usr/bin/dump gets installed inadvertently
-rm -f $RPM_BUILD_ROOT/usr/bin/dump
 
 %clean
 rm -rf $RPM_BUILD_ROOT
@@ -160,12 +112,14 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/*.so
 %{_libdir}/pkgconfig/augeas.pc
 
-%files static
-%defattr(-,root,root,-)
-%{_libdir}/libaugeas.a
-%{_libdir}/libfa.a
-
 %changelog
+* Mon Jun 03 2019 Pino Toscano <ptoscano@redhat.com> - 1.12.0-2
+- Disable static libraries, not needed in RHEL.
+
+* Tue May 14 2019 Pino Toscano <ptoscano@redhat.com> - 1.12.0-1
+- New upstream release (RHBZ#1709416)
+  * Fstab: allow leading whitespaces (RHBZ#1671950)
+
 * Thu Dec 13 2018 Pino Toscano <ptoscano@redhat.com> - 1.10.1-8
 - Add simple tests (RHBZ#1653994)
 
