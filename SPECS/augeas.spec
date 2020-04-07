@@ -1,12 +1,13 @@
 Name:           augeas
 Version:        1.12.0
-Release:        2%{?dist}
+Release:        2%{?dist}.1
 Summary:        A library for changing configuration files
 
 Group:          System Environment/Libraries
 License:        LGPLv2+
 URL:            http://augeas.net/
 Source0:        http://download.augeas.net/%{name}-%{version}.tar.gz
+Patch1:         0001-Krb5-improve-dbmodules-and-includes-630.patch
 
 BuildRequires:  readline-devel libselinux-devel libxml2-devel
 BuildRequires:  autoconf, automake
@@ -50,7 +51,7 @@ read files.
 
 
 %prep
-%setup -q
+%autosetup -p1
 
 %build
 %configure \
@@ -113,6 +114,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/pkgconfig/augeas.pc
 
 %changelog
+* Mon Feb 10 2020 Pino Toscano <ptoscano@redhat.com> - 1.12.0-2.el8_1.1
+- Krb5: improve handling of [dbmodules]; allow include/includedir directives
+  everywhere (RHBZ#1800552)
+
 * Mon Jun 03 2019 Pino Toscano <ptoscano@redhat.com> - 1.12.0-2
 - Disable static libraries, not needed in RHEL.
 
