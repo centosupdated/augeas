@@ -1,13 +1,18 @@
 Name:           augeas
 Version:        1.12.0
-Release:        2%{?dist}.1
+Release:        5%{?dist}
 Summary:        A library for changing configuration files
 
 Group:          System Environment/Libraries
 License:        LGPLv2+
 URL:            http://augeas.net/
 Source0:        http://download.augeas.net/%{name}-%{version}.tar.gz
-Patch1:         0001-Krb5-improve-dbmodules-and-includes-630.patch
+Patch1:         0001-Grub-support-in-kernel-command-line-option-names-647.patch
+Patch2:         0002-Rsyslog-support-multiple-actions-in-filters-and-sele.patch
+Patch3:         0003-src-augrun.c-nexttoken-add-more-escape-characters.patch
+Patch4:         0004-src-augtool.c-hopefully-fix-readline-quoting-issues.patch
+Patch5:         0005-Krb5-improve-dbmodules-and-includes-630.patch
+Patch6:         0006-Systemd-fix-parsing-of-envvars-with-spaces-659.patch
 
 BuildRequires:  readline-devel libselinux-devel libxml2-devel
 BuildRequires:  autoconf, automake
@@ -114,9 +119,17 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/pkgconfig/augeas.pc
 
 %changelog
-* Mon Feb 10 2020 Pino Toscano <ptoscano@redhat.com> - 1.12.0-2.el8_1.1
+* Mon Feb 10 2020 Pino Toscano <ptoscano@redhat.com> - 1.12.0-5
+- Fix completion with special characters in augtool. (RHBZ#1232224)
 - Krb5: improve handling of [dbmodules]; allow include/includedir directives
-  everywhere (RHBZ#1800552)
+  everywhere (RHBZ#1798486)
+- Systemd: improve parsing of quoted variables of Environment (RHBZ#1798922)
+
+* Thu Nov 14 2019 Pino Toscano <ptoscano@redhat.com> - 1.12.0-4
+- Rsyslog: support multiple actions in filters and selectors (RHBZ#1660884)
+
+* Thu Nov 07 2019 Pino Toscano <ptoscano@redhat.com> - 1.12.0-3
+- Grub: handle '+' in kernel command line options (RHBZ#1769314)
 
 * Mon Jun 03 2019 Pino Toscano <ptoscano@redhat.com> - 1.12.0-2
 - Disable static libraries, not needed in RHEL.
