@@ -1,4 +1,4 @@
-From 72a3eae98c4bc1cc7cfe48071034a4f38d34ebbb Mon Sep 17 00:00:00 2001
+From 465bc2e4920cf9237867ef18104845a071d8a74f Mon Sep 17 00:00:00 2001
 From: Pino Toscano <ptoscano@redhat.com>
 Date: Tue, 4 Feb 2020 17:54:22 +0100
 Subject: [PATCH] Krb5: improve [dbmodules] and includes (#630)

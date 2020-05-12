@@ -157,10 +157,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/pkgconfig/augeas.pc
 
 %changelog
-* Thu Feb 06 2020 Pino Toscano <ptoscano@redhat.com> - 1.4.0-9.el7_7.1
+* Tue Mar 17 2020 Pino Toscano <ptoscano@redhat.com> - 1.4.0-9.el7_8.1
 - Krb5: support realms that start with numbers; add more pkinit_* options;
   improve handling of [dbmodules]; allow include/includedir directives
-  everywhere (RHBZ#1799021)
+  everywhere (RHBZ#1799022)
 
 * Wed Dec 19 2018 Pino Toscano <ptoscano@redhat.com> - 1.4.0-9
 - Add "Provides: bundled(gnulib)" to augeas-libs, as it embeds gnulib

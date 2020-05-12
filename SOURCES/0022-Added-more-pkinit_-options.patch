@@ -1,4 +1,4 @@
-From 864d9e1c4dc95478771244a86809b957daf85ce8 Mon Sep 17 00:00:00 2001
+From a7666aa3abcb872d4e5f169d4c6d9d60c3fc103e Mon Sep 17 00:00:00 2001
 From: "Jason A. Smith" <smithj4@bnl.gov>
 Date: Tue, 8 Jan 2019 11:26:38 -0500
 Subject: [PATCH] Added more pkinit_* options.
