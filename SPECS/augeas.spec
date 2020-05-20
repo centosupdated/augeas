@@ -1,6 +1,6 @@
 Name:           augeas
 Version:        1.4.0
-Release:        9%{?dist}
+Release:        10%{?dist}
 Summary:        A library for changing configuration files
 
 Group:          System Environment/Libraries
@@ -27,6 +27,10 @@ Patch17:        0017-Fstab-allow-leading-whitespace-in-lines-with-spec-54.patch
 Patch18:        0018-Grub-tolerate-some-invalid-entries.patch
 Patch19:        0019-Fix-sudoers-lens-always_query_group_plugin-588.patch
 Patch20:        0020-New-lens-Anaconda-597.patch
+Patch21:        0021-krb5.aug-Support-realms-that-start-with-numbers-437.patch
+Patch22:        0022-Added-more-pkinit_-options.patch
+Patch23:        0023-Krb5-improve-dbmodules-and-includes-630.patch
+Patch24:        0024-Grub-support-in-kernel-command-line-option-names-647.patch
 
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
@@ -90,6 +94,10 @@ The libraries for %{name}.
 %patch18 -p1
 %patch19 -p1
 %patch20 -p1
+%patch21 -p1
+%patch22 -p1
+%patch23 -p1
+%patch24 -p1
 
 # Patches affect Makefile.am and configure.ac, so rerun autotools.
 autoreconf
@@ -151,6 +159,12 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/pkgconfig/augeas.pc
 
 %changelog
+* Wed Feb 05 2020 Pino Toscano <ptoscano@redhat.com> - 1.4.0-10
+- Krb5: support realms that start with numbers; add more pkinit_* options;
+  improve handling of [dbmodules]; allow include/includedir directives
+  everywhere (RHBZ#1670420)
+- Grub: handle '+' in kernel command line options (RHBZ#1758357)
+
 * Wed Dec 19 2018 Pino Toscano <ptoscano@redhat.com> - 1.4.0-9
 - Add "Provides: bundled(gnulib)" to augeas-libs, as it embeds gnulib
   (RHBZ#1653766)
