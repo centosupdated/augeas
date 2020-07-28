@@ -54,5 +54,5 @@ index 75657203..e50bdc4f 100644
    test Grub.lns get "default=0\ncrud=no\n" =
    { "default" = "0" }
 -- 
-2.21.0
+2.24.1
 
