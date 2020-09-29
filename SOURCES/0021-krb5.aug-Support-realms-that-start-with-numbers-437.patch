@@ -1,4 +1,4 @@
-From c4cd5e62e02b0e02b4135b69cda285e7e6095c9b Mon Sep 17 00:00:00 2001
+From b358a58ecfade3541694edcdffaf4068d96cf91e Mon Sep 17 00:00:00 2001
 From: Dustin Wheeler <mdwheele@ncsu.edu>
 Date: Mon, 6 Feb 2017 08:57:49 -0500
 Subject: [PATCH] [krb5.aug] Support realms that start with numbers (#437)
