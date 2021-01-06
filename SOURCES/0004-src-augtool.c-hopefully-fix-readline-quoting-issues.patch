@@ -38,5 +38,5 @@ index b42ef630..31a991eb 100644
      /* Set up persistent history */
      char *home_dir = get_home_dir(getuid());
 -- 
-2.24.1
+2.29.2
 
