@@ -1,7 +1,7 @@
-From f224dd99c7dc4d2ce4340b2d16cae6b1e0ed7c8d Mon Sep 17 00:00:00 2001
+From fc2b84a2ecd9a403cb602d2de26d6c1804a3ceac Mon Sep 17 00:00:00 2001
 From: Pino Toscano <ptoscano@redhat.com>
 Date: Fri, 17 May 2019 15:18:50 +0200
-Subject: [PATCH] * src/augtool.c: hopefully fix readline quoting issues
+Subject: [PATCH 4/8] * src/augtool.c: hopefully fix readline quoting issues
 
 Configure the quoting (also using a detector) and word break characters,
 so it is possible to autocomplete paths with special characters (like
@@ -38,5 +38,5 @@ index b42ef630..31a991eb 100644
      /* Set up persistent history */
      char *home_dir = get_home_dir(getuid());
 -- 
-2.29.2
+2.31.1
 
