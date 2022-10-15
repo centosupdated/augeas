@@ -1,6 +1,6 @@
 Name:           augeas
 Version:        1.12.0
-Release:        7%{?dist}
+Release:        8%{?dist}
 Summary:        A library for changing configuration files
 
 Group:          System Environment/Libraries
@@ -9,7 +9,7 @@ URL:            http://augeas.net/
 Source0:        http://download.augeas.net/%{name}-%{version}.tar.gz
 
 # Patches are stored here:
-# https://github.com/rwmjones/augeas/tree/rhel-8.6
+# https://github.com/rwmjones/augeas/tree/rhel-8.8
 
 Patch1:         0001-Grub-support-in-kernel-command-line-option-names-647.patch
 Patch2:         0002-Rsyslog-support-multiple-actions-in-filters-and-sele.patch
@@ -19,6 +19,7 @@ Patch5:         0005-Krb5-improve-dbmodules-and-includes-630.patch
 Patch6:         0006-Systemd-fix-parsing-of-envvars-with-spaces-659.patch
 Patch7:         0007-Ssh-add-Match-keyword-support-695.patch
 Patch8:         0008-Include-mke2fs-lens-and-test-from-upstream.patch
+Patch9:         0009-semanage-Fix-parsing-of-ignoredirs-758.patch
 
 BuildRequires:  readline-devel libselinux-devel libxml2-devel
 BuildRequires:  autoconf, automake
@@ -125,6 +126,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/pkgconfig/augeas.pc
 
 %changelog
+* Wed Oct 12 2022 Richard W.M. Jones <rjones@redhat.com> - 1.12.0-8
+- Fix parsing of semanage.conf ignoredirs
+  resolves: rhbz#1931058
+
 * Wed Jan 12 2022 Richard W.M. Jones <rjones@redhat.com> - 1.12.0-7
 - Fix parsing of mke2fs.conf files
   resolves: rhbz#1807010

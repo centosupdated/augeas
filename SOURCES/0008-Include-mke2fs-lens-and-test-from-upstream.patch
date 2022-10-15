@@ -1,7 +1,7 @@
 From 59fb794a4c47b811998273323cd49cc91f9db7e2 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Wed, 12 Jan 2022 16:11:22 +0000
-Subject: [PATCH 8/8] Include mke2fs lens and test from upstream
+Subject: [PATCH 8/9] Include mke2fs lens and test from upstream
 
 Fixes: https://bugzilla.redhat.com/show_bug.cgi?id=1807010
 ---
