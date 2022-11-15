@@ -1,6 +1,6 @@
 Name:           augeas
 Version:        1.13.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A library for changing configuration files
 
 License:        LGPLv2+
@@ -13,6 +13,14 @@ URL:            http://augeas.net/
 #Source0:        https://github.com/hercules-team/augeas/archive/refs/tags/release-%{version}.tar.gz
 # So I had to create a tarball myself using make dist.
 Source0:        %{name}-%{version}.tar.gz
+
+# Add new directives and options for chrony.
+# Upstream commit 5f3a566511626c35f69961598f1f332db01ed7a1
+Patch1:         0001-Chrony-add-new-directives-and-options-745.patch
+
+# Parse auto_reset_crashkernel in kdump (RHBZ#2042772).
+# Upstream commit 288a028da531a5f58d9ee89bc29fd73e7483bf24
+Patch2:         0002-Kdump-parse-auto_reset_crashkernel-754.patch
 
 Provides:       bundled(gnulib)
 
@@ -130,6 +138,11 @@ rm -f $RPM_BUILD_ROOT/usr/bin/dump
 %{_libdir}/libfa.a
 
 %changelog
+* Wed Aug 20 2022 Richard W.M. Jones <rjones@redhat.com> - 1.13.0-2
+- Parse auto_reset_crashkernel in kdump
+  resolves: rhbz#2042772
+- Add new directives and options for chrony
+
 * Wed Jan 12 2022 Richard W.M. Jones <rjones@redhat.com> - 1.13.0-1
 - New upstream version 1.13.0
 
