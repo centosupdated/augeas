@@ -1,7 +1,7 @@
 From eb2dc4ec0879290f42e35a7facc345ca1c70ba69 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Rapha=C3=ABl=20Pinson?= <raphael.pinson@camptocamp.com>
 Date: Tue, 12 Nov 2019 13:33:26 +0100
-Subject: [PATCH 2/8] Rsyslog: support multiple actions in filters and
+Subject: [PATCH 2/9] Rsyslog: support multiple actions in filters and
  selectors (#653)
 
 (cherry picked from commit 5181105bae84dc7819a00886f068ad0bb4e6d05a)

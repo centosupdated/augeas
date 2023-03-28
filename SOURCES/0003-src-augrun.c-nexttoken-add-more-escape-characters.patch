@@ -1,7 +1,7 @@
 From 5218c2997b7b77752511ebc61ffa743fd2d8fcbf Mon Sep 17 00:00:00 2001
 From: Pino Toscano <ptoscano@redhat.com>
 Date: Fri, 17 May 2019 13:47:20 +0200
-Subject: [PATCH 3/8] * src/augrun.c (nexttoken): add more escape characters
+Subject: [PATCH 3/9] * src/augrun.c (nexttoken): add more escape characters
 
 Synchonize the list of "pass-through" characters with the set in the
 'name_follow' variable in pathx.c: as pathx_escape_name() escapes them,

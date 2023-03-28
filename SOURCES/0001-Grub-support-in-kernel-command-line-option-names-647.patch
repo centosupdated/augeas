@@ -1,7 +1,7 @@
 From e666bf968071a9976bd44e1eb65645eb9d51b5cb Mon Sep 17 00:00:00 2001
 From: Pino Toscano <ptoscano@redhat.com>
 Date: Wed, 23 Oct 2019 11:35:57 +0200
-Subject: [PATCH 1/8] Grub: support '+' in kernel command line option names
+Subject: [PATCH 1/9] Grub: support '+' in kernel command line option names
  (#647)
 
 This way it is possible to parse files that pass options with '+' in the

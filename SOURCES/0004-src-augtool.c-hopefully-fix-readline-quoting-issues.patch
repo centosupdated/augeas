@@ -1,7 +1,7 @@
 From fc2b84a2ecd9a403cb602d2de26d6c1804a3ceac Mon Sep 17 00:00:00 2001
 From: Pino Toscano <ptoscano@redhat.com>
 Date: Fri, 17 May 2019 15:18:50 +0200
-Subject: [PATCH 4/8] * src/augtool.c: hopefully fix readline quoting issues
+Subject: [PATCH 4/9] * src/augtool.c: hopefully fix readline quoting issues
 
 Configure the quoting (also using a detector) and word break characters,
 so it is possible to autocomplete paths with special characters (like
