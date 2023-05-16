@@ -1,7 +1,7 @@
-From 0880cf38e5c9a6a9ddb3ce4cae372dec5ad34cbe Mon Sep 17 00:00:00 2001
+From efd61b77563489ca0fa21904cc1fecfc482afd06 Mon Sep 17 00:00:00 2001
 From: granquet <ranquet.guillaume@gmail.com>
 Date: Tue, 6 Oct 2020 23:03:18 +0200
-Subject: [PATCH] Ssh: add Match keyword support (#695)
+Subject: [PATCH 7/9] Ssh: add Match keyword support (#695)
 
 Signed-off-by: Guillaume Ranquet <guillaume-externe.ranquet@edf.fr>
 ---
@@ -81,5 +81,5 @@ index f5fca252..456624e4 100644
  	{ "ForwardAgent"  = "yes" }
  	{ "SendEnv"
 -- 
-2.29.2
+2.31.1
 

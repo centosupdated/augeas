@@ -1,7 +1,7 @@
-From 63786a83b2e4b14772ee8742fa95d70063ba7b6c Mon Sep 17 00:00:00 2001
+From 1b4d6a9918b8bcbc06af4ce99a48cd66fed97196 Mon Sep 17 00:00:00 2001
 From: Pino Toscano <ptoscano@redhat.com>
 Date: Tue, 4 Feb 2020 17:54:22 +0100
-Subject: [PATCH] Krb5: improve [dbmodules] and includes (#630)
+Subject: [PATCH 5/9] Krb5: improve [dbmodules] and includes (#630)
 
 * Krb5: fix/revamp parsing of [dbmodules] subsection
 
@@ -129,5 +129,5 @@ index f746543b..10b87605 100644
 +    { "db_module_dir" = "/some/path" }
 +  }
 -- 
-2.29.2
+2.31.1
 

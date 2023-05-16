@@ -1,7 +1,8 @@
-From 800b8bb56b983e00f2c95183d0ff226172545d35 Mon Sep 17 00:00:00 2001
+From e666bf968071a9976bd44e1eb65645eb9d51b5cb Mon Sep 17 00:00:00 2001
 From: Pino Toscano <ptoscano@redhat.com>
 Date: Wed, 23 Oct 2019 11:35:57 +0200
-Subject: [PATCH] Grub: support '+' in kernel command line option names (#647)
+Subject: [PATCH 1/9] Grub: support '+' in kernel command line option names
+ (#647)
 
 This way it is possible to parse files that pass options with '+' in the
 name to the kernel.
@@ -54,5 +55,5 @@ index 75657203..e50bdc4f 100644
    test Grub.lns get "default=0\ncrud=no\n" =
    { "default" = "0" }
 -- 
-2.29.2
+2.31.1
 

@@ -1,7 +1,7 @@
-From 472a143b427afc89ab2fd843cea1f1f97193ceef Mon Sep 17 00:00:00 2001
+From eb7c72cfffa5360a65be270c5554abf36739e382 Mon Sep 17 00:00:00 2001
 From: Pino Toscano <ptoscano@redhat.com>
 Date: Tue, 4 Feb 2020 18:05:05 +0100
-Subject: [PATCH] Systemd: fix parsing of envvars with spaces (#659)
+Subject: [PATCH 6/9] Systemd: fix parsing of envvars with spaces (#659)
 
 Allow spaces inside of values quoted with single or double quotes.
 
@@ -55,5 +55,5 @@ index 3397456e..19c57075 100644
  
  (* Variable: unit *)
 -- 
-2.29.2
+2.31.1
 
